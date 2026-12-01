@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { verifyMessage } from 'viem';
 import { anchorless } from './validate.js';
 import { distribute } from './rewards.js';
@@ -106,7 +107,7 @@ export function createOperator({ dataFile, adminToken, now = () => Date.now() })
 
 function fail(status, message) { return Object.assign(new Error(message), { status }); }
 
-if (import.meta.url === 'file://' + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {   // also true on Windows paths
   const { server } = createOperator({ dataFile: process.env.NAGA_OPERATOR_DATA || './operator-data/fleet.json', adminToken: process.env.NAGA_OPERATOR_ADMIN_TOKEN || '' });
   const port = Number(process.env.PORT || 4848);
   server.listen(port, () => console.log('Naga operator service on port ' + port));

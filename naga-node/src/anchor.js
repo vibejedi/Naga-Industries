@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import { encodeAbiParameters, keccak256, toHex } from 'viem';
 import { readJson, writeJson } from './config.js';
 
-const BLANK = /^(|0+|none|default string|to be filled by o\.e\.m\.|system serial number|not specified|unknown)$/i;
+// Placeholders that firmware puts where a serial should be. Clevo boards often say "Standard" or "Not Applicable".
+const BLANK = /^(|0+|none|n\/a|na|standard|default string|to be filled by o\.e\.m\.|system serial number|not specified|not applicable|unknown|123456789)$/i;
 
 function run(cmd, args) {
   try { return execFileSync(cmd, args, { encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch (e) { return ''; }
@@ -29,6 +30,16 @@ export function readSerial(platform = process.platform) {
   return BLANK.test(serial) ? '' : serial;
 }
 
+/** The operating system's own install ID: MachineGuid on Windows, /etc/machine-id on Linux. Survives an app reinstall, not an OS reinstall. */
+export function installId(platform = process.platform) {
+  if (platform === 'win32') {
+    const out = run('reg', ['query', 'HKLM\\SOFTWARE\\Microsoft\\Cryptography', '/v', 'MachineGuid']);
+    return (out.match(/MachineGuid\s+REG_SZ\s+(\S+)/i) || [])[1] || '';
+  }
+  if (platform === 'darwin') return (run('ioreg', ['-rd1', '-c', 'IOPlatformExpertDevice']).match(/"IOPlatformUUID" = "([^"]+)"/) || [])[1] || '';
+  try { return fs.readFileSync('/etc/machine-id', 'utf8').trim(); } catch (e) { return ''; }
+}
+
 /**
  * Returns { source, credentialSubject }. The first answer is saved and reused, so a firmware update
  * or a different user account can never change the machine's ID after activation.
@@ -37,10 +48,10 @@ export function machineAnchor(serial = readSerial()) {
   const saved = readJson('anchor.json');
   if (saved) return saved;
   // No readable serial (a virtual machine, or Linux without root): fall back to the OS install ID.
-  let source = 'serial', value = serial;
+  let source = 'serial', value = BLANK.test(String(serial || '').trim()) ? '' : String(serial).trim();
   if (!value) {
     source = 'install-id';
-    try { value = fs.readFileSync('/etc/machine-id', 'utf8').trim(); } catch (e) { value = ''; }
+    value = installId();
     if (!value) { source = 'random'; value = crypto.randomBytes(32).toString('hex'); }
   }
   const anchor = { source, credentialSubject: keccak256(toHex('naga-node:v1:' + value)) };

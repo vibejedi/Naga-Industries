@@ -71,6 +71,13 @@ test('the machine anchor is fixed after the first read, and hides the serial', (
   assert.equal(machineId('Laptop', a.credentialSubject).toString().length > 70, true);
 });
 
+test('a placeholder serial falls back to the install ID', () => {
+  for (const placeholder of ['Standard', 'To Be Filled By O.E.M.', 'Not Applicable', 'N/A', '0000000000']) {
+    reset();
+    assert.notEqual(machineAnchor(placeholder).source, 'serial', placeholder);
+  }
+});
+
 test('activation: refuses without funds, sends once, never twice', async () => {
   reset();
   const chain = world(); const sdk = fakeSdk(chain);
