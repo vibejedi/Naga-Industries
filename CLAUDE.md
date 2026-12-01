@@ -17,9 +17,9 @@ Static site, no build step. Open `index.html` or serve the folder with any stati
 
 A dated log of Naga Node and Baku tests on its own page (every link to it is `/dev`), newest first, with tabs for each track (`naga.js` 18). Every entry must be a test that was run, with the picture or film from that run in `assets/img/log/` or `assets/video/log/`; never a mock-up, a render or a planned result. An empty track says so. Update the date in the page's eyebrow with each entry.
 
-## Naga Node app (`naga-node/`)
+## Naga Node and Baku (separate repository)
 
-The laptop app that puts a Naga machine on peaqOS: its own package (`cd naga-node && npm install && npm test`), not part of the website and left out by `.vercelignore`. It uses peaq's SDK (`@peaqos/peaq-os-sdk`); its README lists what works, what was checked against peaq mainnet, and what peaq's docs change about the $NAGA model. Keep its dashboard copy to what is true: it connects no paid work yet. Everything Naga Node needs stays inside `naga-node/` (an outside developer audits it from there): it imports nothing from the rest of the repo. `naga-node/AUDIT.md` is the auditor's brief; update it when the wallet, the dashboard server, activation, the operator service or the rewards rules change. The $NAGA business and legal notes stay in `docs/`, outside that folder, on purpose.
+Naga Node (the app that puts a Naga machine on peaqOS, and the DePIN trial) and Baku's code live in the private repository `vibejedi/naga-DePIN-Baku` since 1 December 2026, so an outside developer can audit them without the website. Its `naga-node/README.md` lists what works and what peaq's docs change about the $NAGA model; `baku/README.md` holds Baku's decisions. The $NAGA business and legal notes stay here in `docs/`, on purpose. Naga Node's history up to commit `6ee09c5` is in this repository.
 
 ## Design system (read `.claude/skills/naga-design-system/SKILL.md` before touching visuals)
 

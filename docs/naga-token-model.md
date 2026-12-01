@@ -135,7 +135,7 @@ opinion from a Philippine securities lawyer that no filing is needed; an opinion
 
 ## What peaq's documentation says (read 14 November 2026)
 
-The full list is in `naga-node/README.md`. The points that touch this model:
+The full list is in `naga-node/README.md` in the `vibejedi/naga-DePIN-Baku` repository. The points that touch this model:
 
 - **peaq's bond is PEAQ, not $NAGA.** A peaqOS machine bonds PEAQ on a yearly tier (Entry US$0.02, Basic US$0.20,
   Pro US$40). The US$50 / US$35 $NAGA lock is Naga's own mechanism and still has to be built on Solana. The page
