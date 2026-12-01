@@ -19,20 +19,31 @@ export const NETWORKS = Object.freeze({
 
 const run = (cmd, args) => new Promise((resolve) => execFile(cmd, args, { timeout: 8000 }, (err, out) => resolve(err ? '' : String(out))));
 
-/** One reading from the first NVIDIA GPU, or null when there is none. Watts are the GPU alone, not the whole machine. */
+/**
+ * One reading from the first NVIDIA GPU, or null when there is none. Watts are the GPU alone, not the whole machine.
+ *
+ * Laptop drivers can report a power draw the card cannot reach: a LAKAN's RTX 4060 Laptop GPU read 590 W at 0% load
+ * (driver 616.64, 1 December 2026) against a 140 W cap. That driver answers [N/A] for power.limit and gives the cap
+ * as the enforced limit, so the reader asks for every limit field and uses the first one with a number. A reading
+ * above 1.25 times the cap is dropped (kept as ignoredWatts). With no cap at all, a laptop GPU above 200 W, or any
+ * GPU above 600 W, is dropped too.
+ */
 export async function sampleGpu(exec = run) {
-  const out = await exec('nvidia-smi', ['--query-gpu=name,power.draw,power.limit,utilization.gpu,temperature.gpu', '--format=csv,noheader,nounits']);
+  const fmt = '--format=csv,noheader,nounits';
+  let out = await exec('nvidia-smi', ['--query-gpu=name,power.draw,power.limit,enforced.power.limit,power.max_limit,utilization.gpu,temperature.gpu', fmt]);
+  let rich = true;
+  if (!out.trim()) { out = await exec('nvidia-smi', ['--query-gpu=name,power.draw,utilization.gpu,temperature.gpu', fmt]); rich = false; }   // an older driver that lacks a field
   const line = out.trim().split('\n')[0];
   if (!line) return null;
-  const [name, watts, limit, util, temp] = line.split(',').map((s) => s.trim());
+  const f = line.split(',').map((v) => v.trim());
   const n = (v) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : null);
-  // Some laptop drivers report a power draw far above what the GPU can use (a LAKAN's RTX 4060 read
-  // 590 W at 0% load on 1 December 2026). A reading above the card's own power limit, or above 600 W
-  // when no limit is reported, is dropped rather than counted as a cost.
-  let w = n(watts); const cap = n(limit);
-  const implausible = w != null && (cap ? w > cap * 1.25 : w > 600);
+  const [name, watts] = f;
+  const [cap, util, temp] = rich ? [[f[2], f[3], f[4]].map(n).find((v) => v != null) ?? null, n(f[5]), n(f[6])] : [null, n(f[2]), n(f[3])];
+  let w = n(watts);
+  const ceiling = cap ? cap * 1.25 : /laptop/i.test(name) ? 200 : 600;
+  const implausible = w != null && w > ceiling;
   if (implausible) w = null;
-  return Object.assign({ gpu: name, watts: w, limitWatts: cap, util: n(util), temp: n(temp) }, implausible ? { ignoredWatts: n(watts) } : {});
+  return Object.assign({ gpu: name, watts: w, limitWatts: cap, util, temp }, implausible ? { ignoredWatts: n(watts) } : {});
 }
 
 export class Trial {

@@ -16,7 +16,8 @@ It is a prototype:
 - No money moves. Nothing sends USDC; the operator service only produces a payout sheet.
 - No paid work is connected. No bandwidth or compute network is integrated; `src/trial.js` only measures the
   networks' own apps running beside it.
-- It has run on Linux only. Windows is the first target and is untested.
+- The test suite passes on Linux and on Windows 11 (a LAKAN with an RTX 4060 Laptop GPU, 1 December 2026). The
+  dashboard, a wallet and activation have not been run on Windows yet.
 
 ## Layout
 
@@ -113,7 +114,9 @@ The rules it implements, as published on naga.industries/node:
 
 - Starts a command the user configured with `trial set` (detached). The command comes from the user's own config
   file; it is not fetched from anywhere.
-- Parses `nvidia-smi` output. Earnings are typed in by a person.
+- Parses `nvidia-smi` output. A power reading above the card's enforced cap (or above 200 W on a laptop GPU that
+  reports no cap) is dropped as a driver fault: the LAKAN's driver reported 590 W at idle against a 140 W cap.
+- Earnings are typed in by a person.
 
 ## Questions we would like answered
 
