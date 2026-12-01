@@ -11,11 +11,11 @@ Static site, no build step. Open `index.html` or serve the folder with any stati
 | `lakan-ii.html` | NAGA LAKAN II, gaming laptop                          |
 | `diwa.html`     | NAGA DIWA, AI mini PC (Baku section with the Baku film) |
 | `about.html`    | Company facts: the visible brand fact sheet (keep in step with `seo/brand-facts.md`) |
-| `node.html`     | $NAGA rewards page, served at `/node` ("Rewards" in the nav and footers), live since 12 November 2026. It was `naga.html` until 13 November 2026; `vercel.json` redirects the old address. Model, legal notes and open work: `docs/naga-token-model.md` |
+| `node.html`     | $NAGA rewards page, at `/node` ("Rewards" in the nav and footers), live since 12 November 2026. It was `naga.html` until 13 November 2026; `vercel.json` redirects the old address. Model, legal notes and open work: `docs/naga-token-model.md` |
 
-## Build log (`dev.html`, served at `/dev`)
+## Build log (`dev.html`, at `/dev`)
 
-A dated log of Naga Node and Baku tests on its own page (a rewrite in `vercel.json`, like `/node`; every link to it is `/dev`), newest first, with tabs for each track (`naga.js` 18). Every entry must be a test that was run, with the picture or film from that run in `assets/img/log/` or `assets/video/log/`; never a mock-up, a render or a planned result. An empty track says so. Update the date in the page's eyebrow with each entry.
+A dated log of Naga Node and Baku tests on its own page (every link to it is `/dev`), newest first, with tabs for each track (`naga.js` 18). Every entry must be a test that was run, with the picture or film from that run in `assets/img/log/` or `assets/video/log/`; never a mock-up, a render or a planned result. An empty track says so. Update the date in the page's eyebrow with each entry.
 
 ## Naga Node app (`naga-node/`)
 
@@ -90,7 +90,7 @@ LAKAN II specs and price are confirmed (Clevo V255RNN1 base, 15.6" QHD 165Hz, â‚
 ## SEO and analytics (see `seo/README.md`)
 
 - Each page's head has a generated `<!-- seo -->` block (title, description, canonical, Open Graph, one JSON-LD `@graph`). Never edit it by hand: change `seo/site.json` (or prices in `store.json`) and run `npm run seo`, which also writes `sitemap.xml`, `robots.txt` and `llms.txt`. `npm test` fails if they are stale.
-- Canonical URLs are `https://naga.industries/<page>.html`; link to the homepage as `/`, never `index.html`. The Rewards page is the one clean address: `node.html` is served at `/node` by a rewrite in `vercel.json`, its canonical is `https://naga.industries/node`, and every link to it is `/node`. A new indexable page goes in `seo/site.json`, the footer and `seo/urls.txt`.
+- Every page has a clean address with no `.html` (owner, 1 December 2026): `cleanUrls` in `vercel.json` serves `sipag-i.html` at `/sipag-i` and sends `/sipag-i.html` there with a permanent redirect. Canonicals, the sitemap and every internal link use the clean form: `/sipag-i`, `/lakan-ii#buy`, `/about#help`. Link to the homepage as `/`, never `index.html`. A new page needs no rewrite: add it to `seo/site.json` with `path: /<name>`, the footer and `seo/urls.txt`.
 - Structured data must match visible text; a price goes into Product/Offer markup only when `priceConfirmed` is true in `store.json`.
 - `assets/js/naga-analytics.js`: Vercel Web Analytics and GA4 (`GA4_ID`, empty = off) on naga.industries only, with AI assistant referrals tagged. Order forms carry an optional "How did you hear about Naga?" (`Core.HEARD`).
 - SEO skills (RomeoSEO, MIT) are in `.claude/skills/`; use them for audits, schema, comparison pages and content QA.

@@ -27,7 +27,7 @@
     },
     {
       "file": "lakan-ii.html",
-      "path": "/lakan-ii.html",
+      "path": "/lakan-ii",
       "type": "ItemPage",
       "product": "lakan-ii",
       "title": "LAKAN II gaming laptop: RTX 5060 at 115W, Core 7 250H | Naga",
@@ -46,7 +46,7 @@
     },
     {
       "file": "sipag-i.html",
-      "path": "/sipag-i.html",
+      "path": "/sipag-i",
       "type": "ItemPage",
       "product": "sipag-i",
       "title": "SIPAG I productivity laptop: 1.30 kg, up to 13 hours | Naga",
@@ -65,7 +65,7 @@
     },
     {
       "file": "diwa.html",
-      "path": "/diwa.html",
+      "path": "/diwa",
       "type": "ItemPage",
       "product": "diwa",
       "title": "DIWA AI mini PC with Baku, a private local AI | Naga",
@@ -81,7 +81,7 @@
       "extraGraph": [
         {
           "@type": "VideoObject",
-          "@id": "https://naga.industries/diwa.html#baku-film",
+          "@id": "https://naga.industries/diwa#baku-film",
           "name": "The Baku film",
           "description": "In Philippine myth the Bakunawa rose from the sea to swallow the moon. Now it lives on your desk: Baku, Naga's own AI, private, offline and speaking every language, only on DIWA.",
           "thumbnailUrl": "https://naga.industries/assets/video/promo/baku.jpg",
@@ -92,14 +92,14 @@
             "@id": "https://naga.industries/#organization"
           },
           "isPartOf": {
-            "@id": "https://naga.industries/diwa.html#webpage"
+            "@id": "https://naga.industries/diwa#webpage"
           }
         }
       ]
     },
     {
       "file": "about.html",
-      "path": "/about.html",
+      "path": "/about",
       "type": "AboutPage",
       "title": "About Naga Industries: company facts, products and contact",
       "description": "Naga Industries is a Philippine laptop and AI mini PC brand. The facts in one place: products, prices, Baku, shipping, contact and official accounts.",
