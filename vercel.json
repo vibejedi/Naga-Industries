@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
@@ -21,16 +22,6 @@
       "source": "/naga",
       "destination": "/node",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/node",
-      "destination": "/node.html"
-    },
-    {
-      "source": "/dev",
-      "destination": "/dev.html"
     }
   ],
   "headers": [
