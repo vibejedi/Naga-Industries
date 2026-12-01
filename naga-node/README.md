@@ -70,7 +70,8 @@ the clock, lets one GPU network run at a time, reads the GPU every minute and to
 ```bash
 node bin/naga-node.js trial gpu                         # one GPU reading (needs an NVIDIA card)
 node bin/naga-node.js trial set salad "C:\Program Files\Salad\Salad.exe"   # optional: let the trial start it
-node bin/naga-node.js trial start salad                 # leave this window open while it runs
+node bin/naga-node.js trial start salad                 # instant
+node bin/naga-node.js trial watch                       # one window, kept open: counts time, reads the GPU
 node bin/naga-node.js trial stop salad
 node bin/naga-node.js trial earn salad 2026-11-20 1.42 USD 1.42    # what Salad's dashboard says
 node bin/naga-node.js trial report --kwh 0.23           # or --csv
@@ -82,6 +83,29 @@ Limits, stated plainly:
 - **Earnings are typed in by a person** from each network's dashboard. None of the four offers a public way to read them.
 - **Power is the GPU alone**, from `nvidia-smi`. The whole machine draws more, so the true net is lower. Some laptops report no GPU power at all; the report then shows hours and earnings only.
 - **This is a measuring tool, not an integration.** Building a network into Naga Node for customers needs that network's agreement and its developer kit.
+
+Step-by-step setup on a LAKAN with Windows: [`docs/setup-lakan-windows.md`](docs/setup-lakan-windows.md).
+
+## Building Naga Node into the Baku app (owner's plan, 1 December 2026)
+
+Naga Node will live inside the Baku app. What that means for the code, so nothing built now has to be redone:
+
+1. **One engine, several faces.** `NagaNode` (`src/agent.js`) is the engine; the local dashboard is one face and
+   the Baku app will be another. `package.json` exports it (`naga-node`, `naga-node/trial`, `naga-node/server`),
+   so a Baku app written in JavaScript (Electron) can import it directly. A Baku app written in Rust (Tauri) or
+   native code would talk to the local service instead; that needs a way for a local app to authenticate, since
+   today the token lives only in the dashboard page. Decide which once the Baku app's stack is chosen.
+2. **Baku comes first on the GPU.** Baku runs its model on the same GPU (or NPU) that GPU networks rent out. Rule:
+   while Baku is answering, GPU networks pause; bandwidth networks may continue. The trial's "one GPU network at
+   a time" check is where that rule will live.
+3. **One wallet.** The same 12 words hold the machine's identity, its rewards address and the $NAGA it burns to
+   unlock Baku. The vault (`src/vault.js`) already derives both the peaq and the Solana address from one phrase.
+4. **Off by default, its own consent.** Inside Baku, Naga Node keeps its own opt-in screen and off switch.
+   Turning Baku on never turns the node on.
+5. **Keep Baku's privacy claim true.** `diwa.html` says "Nothing goes to the cloud unless you send it." With
+   bandwidth sharing on the same machine, other people's traffic does pass through it. Before the node ships
+   inside Baku, scope that line to Baku's own data (your prompts and files), and never let the node read or
+   report anything Baku stores.
 
 ## Checked against peaq mainnet on 14 November 2026
 

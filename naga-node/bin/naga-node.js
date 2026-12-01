@@ -3,7 +3,8 @@
 import readline from 'node:readline';
 import { NagaNode } from '../src/agent.js';
 import { createServer } from '../src/server.js';
-import { home } from '../src/config.js';
+import fs from 'node:fs';
+import { file, home } from '../src/config.js';
 import { Trial, NETWORKS, csv, sampleGpu } from '../src/trial.js';
 
 const HELP = `naga-node <command>
@@ -19,7 +20,8 @@ const HELP = `naga-node <command>
 
   trial gpu                              Read the GPU once (needs an NVIDIA card)
   trial set <network> <command> [args]   Say how to start a network's own client
-  trial start <network>                  Start the clock (and the client, if set). Stays running and samples the GPU
+  trial start <network>                  Start the clock (and the client, if set)
+  trial watch                            Count the time and read the GPU every minute. Keep it open in its own window
   trial stop <network>                   Stop the clock (and the client)
   trial earn <network> <day> <amount> <unit> <usd>   Record what its dashboard says you earned
   trial report [--csv] [--kwh 0.23]      Hours, GPU energy, earnings and net per network
@@ -73,7 +75,19 @@ try {
     const [, , , sub, id, ...rest] = process.argv; const trial = new Trial();
     if (sub === 'gpu') show((await sampleGpu()) || { error: 'No NVIDIA GPU found (nvidia-smi did not answer).' });
     else if (sub === 'set') show(trial.setCommand(id, rest[0], rest.slice(1)));
-    else if (sub === 'start') { show(await trial.start(id)); await trial.sample(); console.log('Sampling the GPU every minute. Leave this window open; Ctrl+C ends the sampling (run "trial stop" to stop the clock).'); await new Promise(() => {}); }
+    else if (sub === 'start') { show(await trial.start(id)); console.log('Time counts only while "trial watch" runs. Keep it open in its own window.'); }
+    else if (sub === 'watch') {
+      // One sampler for the whole machine: two would count every minute twice.
+      const lock = file('trial-watch.lock');
+      try { const pid = Number(fs.readFileSync(lock, 'utf8')); process.kill(pid, 0); throw new Error('Already watching in another window (process ' + pid + ').'); }
+      catch (e) { if (/Already watching/.test(e.message)) throw e; }
+      fs.mkdirSync(home(), { recursive: true }); fs.writeFileSync(lock, String(process.pid));
+      const done = () => { try { fs.rmSync(lock); } catch (e) { /* gone */ } process.exit(0); };
+      process.on('SIGINT', done); process.on('SIGTERM', done);
+      console.log('Watching. A GPU reading every minute while a network is running. Ctrl+C to stop watching.');
+      const tick = async () => { const r = await trial.sample(); console.log(r ? new Date(r.t).toLocaleTimeString() + '  ' + r.on.join(' + ') + (r.watts != null ? '  ' + r.watts + ' W, ' + r.util + '% load, ' + r.temp + ' C' : '  (no GPU power reading)') : new Date().toLocaleTimeString() + '  nothing running'); };
+      await tick(); setInterval(() => tick().catch((e) => console.error(e.message)), 60000);
+    }
     else if (sub === 'stop') show(await trial.stop(id));
     else if (sub === 'earn') show(trial.earn(id, rest[0], parseFloat(rest[1]), rest[2], parseFloat(rest[3])));
     else if (sub === 'report') { const k = process.argv.indexOf('--kwh'); const r = trial.report({ usdPerKwh: k > 0 ? parseFloat(process.argv[k + 1]) : 0.23 }); process.argv.includes('--csv') ? process.stdout.write(csv(r)) : console.table(r); }
