@@ -21,12 +21,18 @@ const run = (cmd, args) => new Promise((resolve) => execFile(cmd, args, { timeou
 
 /** One reading from the first NVIDIA GPU, or null when there is none. Watts are the GPU alone, not the whole machine. */
 export async function sampleGpu(exec = run) {
-  const out = await exec('nvidia-smi', ['--query-gpu=name,power.draw,utilization.gpu,temperature.gpu', '--format=csv,noheader,nounits']);
+  const out = await exec('nvidia-smi', ['--query-gpu=name,power.draw,power.limit,utilization.gpu,temperature.gpu', '--format=csv,noheader,nounits']);
   const line = out.trim().split('\n')[0];
   if (!line) return null;
-  const [name, watts, util, temp] = line.split(',').map((s) => s.trim());
+  const [name, watts, limit, util, temp] = line.split(',').map((s) => s.trim());
   const n = (v) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : null);
-  return { gpu: name, watts: n(watts), util: n(util), temp: n(temp) };
+  // Some laptop drivers report a power draw far above what the GPU can use (a LAKAN's RTX 4060 read
+  // 590 W at 0% load on 1 December 2026). A reading above the card's own power limit, or above 600 W
+  // when no limit is reported, is dropped rather than counted as a cost.
+  let w = n(watts); const cap = n(limit);
+  const implausible = w != null && (cap ? w > cap * 1.25 : w > 600);
+  if (implausible) w = null;
+  return Object.assign({ gpu: name, watts: w, limitWatts: cap, util: n(util), temp: n(temp) }, implausible ? { ignoredWatts: n(watts) } : {});
 }
 
 export class Trial {
