@@ -1,5 +1,7 @@
 # Naga Node
 
+Auditing this folder? Start with [`AUDIT.md`](AUDIT.md).
+
 The app that runs on a Naga laptop and puts it on peaqOS. Version 0.1 is a prototype: it creates the laptop's
 wallet, quotes and sends the peaqOS activation, turns the node on and off, and reports the laptop online.
 It connects no paid work yet, so a laptop running it earns nothing today.

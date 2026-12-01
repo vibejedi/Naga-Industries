@@ -19,7 +19,7 @@ A dated log of Naga Node and Baku tests on its own page (a rewrite in `vercel.js
 
 ## Naga Node app (`naga-node/`)
 
-The laptop app that puts a Naga machine on peaqOS: its own package (`cd naga-node && npm install && npm test`), not part of the website and left out by `.vercelignore`. It uses peaq's SDK (`@peaqos/peaq-os-sdk`); its README lists what works, what was checked against peaq mainnet, and what peaq's docs change about the $NAGA model. Keep its dashboard copy to what is true: it connects no paid work yet.
+The laptop app that puts a Naga machine on peaqOS: its own package (`cd naga-node && npm install && npm test`), not part of the website and left out by `.vercelignore`. It uses peaq's SDK (`@peaqos/peaq-os-sdk`); its README lists what works, what was checked against peaq mainnet, and what peaq's docs change about the $NAGA model. Keep its dashboard copy to what is true: it connects no paid work yet. Everything Naga Node needs stays inside `naga-node/` (an outside developer audits it from there): it imports nothing from the rest of the repo. `naga-node/AUDIT.md` is the auditor's brief; update it when the wallet, the dashboard server, activation, the operator service or the rewards rules change. The $NAGA business and legal notes stay in `docs/`, outside that folder, on purpose.
 
 ## Design system (read `.claude/skills/naga-design-system/SKILL.md` before touching visuals)
 
