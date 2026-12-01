@@ -15,6 +15,7 @@ export const NETWORKS = Object.freeze({
   ionet:  { name: 'io.net', uses: 'gpu' },
   grass:  { name: 'Grass',  uses: 'bandwidth' },
   teneo:  { name: 'Teneo',  uses: 'bandwidth' },
+  honeygain: { name: 'Honeygain', uses: 'bandwidth' },
 });
 
 const run = (cmd, args) => new Promise((resolve) => execFile(cmd, args, { timeout: 8000 }, (err, out) => resolve(err ? '' : String(out))));

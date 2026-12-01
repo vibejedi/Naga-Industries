@@ -79,7 +79,7 @@ node bin/naga-node.js trial earn salad 2026-11-20 1.42 USD 1.42    # what Salad'
 node bin/naga-node.js trial report --kwh 0.23           # or --csv
 ```
 
-Networks: `salad` and `ionet` (GPU), `grass` and `teneo` (bandwidth). A bandwidth network can run beside a GPU one.
+Networks: `salad` and `ionet` (GPU), `grass`, `teneo` and `honeygain` (bandwidth). A bandwidth network can run beside a GPU one.
 
 Limits, stated plainly:
 - **Earnings are typed in by a person** from each network's dashboard. None of the four offers a public way to read them.

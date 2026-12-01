@@ -25,7 +25,7 @@ const HELP = `naga-node <command>
   trial stop <network>                   Stop the clock (and the client)
   trial earn <network> <day> <amount> <unit> <usd>   Record what its dashboard says you earned
   trial report [--csv] [--kwh 0.23]      Hours, GPU energy, earnings and net per network
-  Networks: salad, ionet, grass, teneo. One GPU network at a time.
+  Networks: salad, ionet, grass, teneo, honeygain. One GPU network at a time.
 
 The passphrase is read from NAGA_NODE_PASSPHRASE or asked for. Files live in ${home()}.`;
 
