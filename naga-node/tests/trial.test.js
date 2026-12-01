@@ -10,19 +10,24 @@ const { Trial, sampleGpu, csv } = await import('../src/trial.js');
 
 const smi = (line) => async () => line;
 
-test('reads the GPU, and says so when there is none', async () => {
-  assert.deepEqual(await sampleGpu(smi('NVIDIA GeForce RTX 5080, 251.30, 360.00, 97, 71\n')), { gpu: 'NVIDIA GeForce RTX 5080', watts: 251.3, limitWatts: 360, util: 97, temp: 71 });
+test('reads the GPU, drops power it cannot draw, and says so when there is none', async () => {
+  assert.deepEqual(await sampleGpu(smi('NVIDIA GeForce RTX 5080, 251.30, 360.00, 360.00, 400.00, 97, 71\n')), { gpu: 'NVIDIA GeForce RTX 5080', watts: 251.3, limitWatts: 360, util: 97, temp: 71 });
   assert.equal(await sampleGpu(smi('')), null);
-  assert.equal((await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, [N/A], [N/A], 40, 60\n'))).watts, null, 'a laptop that hides its power draw');
-  const odd = await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, 590.01, 115.00, 0, 45\n'));
-  assert.deepEqual([odd.watts, odd.ignoredWatts], [null, 590.01], 'a reading above the power limit is dropped');
-  assert.equal((await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, 590.01, [N/A], 0, 45\n'))).watts, 590.01, 'no limit reported: kept under 600 W');
-  assert.equal((await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, 900, [N/A], 0, 45\n'))).watts, null);
+  // The LAKAN on 1 December 2026: power.limit [N/A], enforced limit 140 W, draw 590 W at 0% load.
+  const lakan = await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, 590.01, [N/A], 140.00, 140.00, 0, 54\n'));
+  assert.deepEqual([lakan.watts, lakan.ignoredWatts, lakan.limitWatts, lakan.util, lakan.temp], [null, 590.01, 140, 0, 54]);
+  assert.equal((await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, 18.20, [N/A], 140.00, 140.00, 3, 50\n'))).watts, 18.2, 'a real reading is kept');
+  assert.equal((await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, [N/A], [N/A], [N/A], [N/A], 40, 60\n'))).watts, null, 'a laptop that hides its power draw');
+  assert.equal((await sampleGpu(smi('NVIDIA GeForce RTX 4060 Laptop GPU, 590.01, [N/A], [N/A], [N/A], 0, 45\n'))).watts, null, 'no cap at all: a laptop GPU above 200 W is dropped');
+  // An older driver that rejects the limit fields: the reader falls back to the short query.
+  let calls = 0;
+  const old = await sampleGpu(async (cmd, args) => (calls++ === 0 ? '' : 'NVIDIA GeForce RTX 3080, 300.5, 88, 70\n'));
+  assert.deepEqual([old.watts, old.util, old.temp, calls], [300.5, 88, 70, 2]);
 });
 
 test('one GPU network at a time, bandwidth networks alongside, and the sums add up', async () => {
   let t = Date.parse('2026-11-20T00:00:00Z'); const spawned = [], killed = [];
-  const trial = new Trial({ exec: smi('RTX 5080, 240, 360, 95, 70\n'), now: () => t, intervalMs: 3600000,
+  const trial = new Trial({ exec: smi('RTX 5080, 240, 360, 360, 400, 95, 70\n'), now: () => t, intervalMs: 3600000,
     spawnFn: (cmd, args) => { spawned.push([cmd, ...args]); return { unref() {}, on() {}, kill() { killed.push(cmd); } }; } });
   trial.setCommand('salad', 'salad.exe', ['--headless']);
   assert.equal((await trial.start('salad')).launched, true);
