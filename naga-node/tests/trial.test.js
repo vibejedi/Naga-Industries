@@ -52,5 +52,6 @@ test('one GPU network at a time, bandwidth networks alongside, and the sums add 
   assert.deepEqual([r['io.net'].hours, r['io.net'].gpuKwh, r['io.net'].earnedUsd, r['io.net'].netUsd], [5, 1.2, 0, -0.3]);
   assert.deepEqual([r.Grass.hours, r.Grass.gpuKwh, r.Grass.avgGpuWatts], [15, 0, null], 'bandwidth is charged no GPU power');
   assert.equal(r.Teneo.hours, 0);
+  assert.deepEqual([r.Honeygain.uses, r.Honeygain.hours], ['bandwidth', 0]);
   assert.match(csv(trial.report()), /^network,uses,hours,/);
 });

@@ -79,17 +79,19 @@ controls itself; we can hand control to Naga later without moving the machine.
 
 ## 7. The DePIN trial (two weeks)
 
-| Week | GPU network | Bandwidth network |
+| Machine | GPU network | Bandwidth network |
 |---|---|---|
-| 1 | io.net | Teneo |
-| 2 | Salad | Grass |
+| LAKAN (RTX 4060 Laptop GPU) | Salad | Honeygain |
+| Anito (RTX 5080) | io.net | none |
 
-The Anito runs the opposite pairing, so every network gets a run on both GPUs.
+Bandwidth runs on one machine only: these networks pay per home IP address, and both machines share one
+connection. Honeygain pays in US dollars, so it is the cash baseline for the token-paying bandwidth networks
+(Grass, Teneo) we may test later. In Salad, switch off its own bandwidth sharing so Salad's figure stays GPU work only.
 
 **Install** each network's app from its official site only. Check the address against the network's verified X
 account. Use a separate email for each network. Never type a recovery phrase into any of them. io.net on Windows
-installs Docker Desktop and needs virtualization switched on; follow io.net's own Windows guide. Grass and Teneo
-send other people's traffic through your connection: use your home internet, and check your provider's terms.
+installs Docker Desktop and needs virtualization switched on; follow io.net's own Windows guide. Honeygain, Grass and
+Teneo send other people's traffic through your connection: use your home internet, and check your provider's terms.
 
 **Run** with three PowerShell windows in `Naga-Industries\naga-node`:
 
@@ -98,13 +100,13 @@ send other people's traffic through your connection: use your home internet, and
 node bin/naga-node.js trial watch
 
 # Window 2: when you start or stop a network's app, tell the trial.
-node bin/naga-node.js trial start ionet
-node bin/naga-node.js trial start teneo
-node bin/naga-node.js trial stop ionet
+node bin/naga-node.js trial start salad
+node bin/naga-node.js trial start honeygain
+node bin/naga-node.js trial stop salad
 
 # Once a day: what each dashboard says you earned that day, and its US dollar value
-node bin/naga-node.js trial earn ionet 2026-12-02 3.5 IO 0.42
-node bin/naga-node.js trial earn teneo 2026-12-02 1200 points 0
+node bin/naga-node.js trial earn salad 2026-12-02 0.85 USD 0.85
+node bin/naga-node.js trial earn honeygain 2026-12-02 300 credits 0.03
 ```
 
 Only one GPU network runs at a time; the trial refuses a second. Time counts only while `trial watch` is open.
