@@ -43,6 +43,10 @@ Three review skills sit beside the taste skill in `.claude/skills/`. Use them to
 Bookmarked, not installed (the owner's list of 18 November 2026; install at most one or two more, never all):
 Anti UI Slop (uizze.com), Frontend Design (github.com/anthropics/skills), Hallmark (github.com/Nutlope/hallmark), Make Interfaces Feel Better (github.com/jakubkrehel/make-interfaces-feel-better), UI UX Pro Max (github.com/nextlevelbuilder/ui-ux-pro-max-skill), Stageshow (github.com/benjitaylor/skills). Already installed: Taste Skill (github.com/Leonxlnx/taste-skill).
 
+## Brand files for print (`brand/`)
+
+Print artwork that is not part of the website, kept out of the deploy by `.vercelignore`. `brand/lakan-ii-logo/` holds the LAKAN II box logo (19 December 2026): four colour versions as SVG, PDF and PNG, with its `README.md` and the `make.py` that draws it.
+
 ## Libraries (vendored in `assets/vendor/`, versions pinned in `package.json`)
 
 | Library        | Used for                                                   |

@@ -12,4 +12,7 @@ seo/
 # Internal docs (token model and legal notes)
 docs/
 
+# Brand files for print (box logos), not part of the website
+brand/
+
 # The Naga Node laptop app (its own package, not part of the website)
