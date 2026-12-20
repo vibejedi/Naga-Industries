@@ -19,7 +19,7 @@ A dated log of Naga Node and Baku tests on its own page (every link to it is `/d
 
 ## Naga Node and Baku (separate repository)
 
-Naga Node (the app that puts a Naga machine on peaqOS, and the DePIN trial) and Baku's code live in the private repository `vibejedi/naga-DePIN-Baku` since 1 December 2026, so an outside developer can audit them without the website. Its `naga-node/README.md` lists what works and what peaq's docs change about the $NAGA model; `baku/README.md` holds Baku's decisions. The $NAGA business and legal notes stay here in `docs/`, on purpose. Naga Node's history up to commit `6ee09c5` is in this repository.
+Naga Node (the app that puts a Naga machine on peaqOS, and the DePIN trial) and the Baku app live in the private repository `vibejedi/baku` since 20 December 2026, so an outside developer can audit them without the website. Baku is a Python Windows app; Naga Node stays JavaScript in its `naga-node/` folder, and Baku's Node and Rewards pages run it. Its `naga-node/README.md` lists what works and what peaq's docs change about the $NAGA model. From 1 to 20 December 2026 they lived in `vibejedi/naga-DePIN-Baku`, now a read-only record that also keeps Baku's earlier decisions (`baku/README.md`). The $NAGA business and legal notes stay here in `docs/`, on purpose. Naga Node's history up to commit `6ee09c5` is in this repository.
 
 ## Design system (read `.claude/skills/naga-design-system/SKILL.md` before touching visuals)
 
@@ -42,6 +42,10 @@ Three review skills sit beside the taste skill in `.claude/skills/`. Use them to
 
 Bookmarked, not installed (the owner's list of 18 November 2026; install at most one or two more, never all):
 Anti UI Slop (uizze.com), Frontend Design (github.com/anthropics/skills), Hallmark (github.com/Nutlope/hallmark), Make Interfaces Feel Better (github.com/jakubkrehel/make-interfaces-feel-better), UI UX Pro Max (github.com/nextlevelbuilder/ui-ux-pro-max-skill), Stageshow (github.com/benjitaylor/skills). Already installed: Taste Skill (github.com/Leonxlnx/taste-skill).
+
+## Brand files for print (`brand/`)
+
+Print artwork that is not part of the website, kept out of the deploy by `.vercelignore`. `brand/lakan-ii-logo/` holds the LAKAN II box logo (19 December 2026): four colour versions as SVG, PDF and PNG, with its `README.md` and the `make.py` that draws it.
 
 ## Libraries (vendored in `assets/vendor/`, versions pinned in `package.json`)
 
