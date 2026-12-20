@@ -19,7 +19,7 @@ A dated log of Naga Node and Baku tests on its own page (every link to it is `/d
 
 ## Naga Node and Baku (separate repository)
 
-Naga Node (the app that puts a Naga machine on peaqOS, and the DePIN trial) and Baku's code live in the private repository `vibejedi/naga-DePIN-Baku` since 1 December 2026, so an outside developer can audit them without the website. Its `naga-node/README.md` lists what works and what peaq's docs change about the $NAGA model; `baku/README.md` holds Baku's decisions. The $NAGA business and legal notes stay here in `docs/`, on purpose. Naga Node's history up to commit `6ee09c5` is in this repository.
+Naga Node (the app that puts a Naga machine on peaqOS, and the DePIN trial) and the Baku app live in the private repository `vibejedi/baku` since 20 December 2026, so an outside developer can audit them without the website. Baku is a Python Windows app; Naga Node stays JavaScript in its `naga-node/` folder, and Baku's Node and Rewards pages run it. Its `naga-node/README.md` lists what works and what peaq's docs change about the $NAGA model. From 1 to 20 December 2026 they lived in `vibejedi/naga-DePIN-Baku`, now a read-only record that also keeps Baku's earlier decisions (`baku/README.md`). The $NAGA business and legal notes stay here in `docs/`, on purpose. Naga Node's history up to commit `6ee09c5` is in this repository.
 
 ## Design system (read `.claude/skills/naga-design-system/SKILL.md` before touching visuals)
 
