@@ -13,7 +13,7 @@ page; the "Published at" column says where.
 | Category | Consumer laptops and AI mini PCs | `about.html` |
 | Motto | Sulong ("forward") | homepage, `about.html` |
 | Products | SIPAG I (productivity laptop), LAKAN II (gaming laptop), DIWA (AI mini PC) | product pages, `about.html` |
-| LAKAN II | Core 7 250H, RTX 5060 at up to 115 W, 16GB DDR5-5600, 512GB Gen4 SSD, 15.6" QHD 165Hz; ₱99,900 in the Philippines, US$1,499 international, with the Naga Karga backpack; pre-order | `lakan-ii.html`, `about.html` |
+| LAKAN II | Core 7 250H, RTX 5070 8GB at up to 115 W, 16GB DDR5-5600, 1TB SSD, 73 Wh battery, 15.6" QHD 165Hz; ₱99,500 in the Philippines, US$1,499 international, with the Naga Karga backpack; pre-order | `lakan-ii.html`, `about.html` |
 | SIPAG I | Core Ultra 5 125U, 14" Full HD, 60Wh, up to 13 hours, 1.30 kg, USB-C charging; pre-order | `sipag-i.html`, `about.html` |
 | SIPAG I price | ₱49,900 in the Philippines, US$699 international, with 16GB RAM and a 512GB SSD | `sipag-i.html`, `about.html` |
 | DIWA | AI mini PC that runs Baku; coming soon, no price; reservations only | `diwa.html`, `about.html` |

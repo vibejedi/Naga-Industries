@@ -1,5 +1,8 @@
 # DRAFT, NOT PUBLISHED: LAKAN II vs RTX 5060 gaming laptops in the Philippines
 
+> **Out of date (22 December 2026):** LAKAN II now ships an RTX 5070 8GB at 115W, a 1TB SSD and a 73Wh battery
+> for ₱99,500. Its rivals are RTX 5070 laptops now; redo the research before building this page.
+
 Written with `.claude/skills/comparison-page-writer`, scored with `.claude/skills/seo-content-qa`.
 Research: `seo/research/lakan-ii-rivals-2026-11-11.md` (65 sources).
 

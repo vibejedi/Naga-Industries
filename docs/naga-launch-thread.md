@@ -90,7 +90,7 @@ Check all 44 characters. We never message you first, and we never ask for your r
 12/
 Both laptops are open for pre-order.
 
-LAKAN II, US$1,499: Core 7 250H, RTX 5060 at 115W, 15.6" QHD 165Hz, 16GB, 512GB, backpack in the box.
+LAKAN II, US$1,499: Core 7 250H, RTX 5070 at 115W, 15.6" QHD 165Hz, 16GB, 1TB, backpack in the box.
 
 SIPAG I, US$699: Core Ultra 5 125U, 14" Full HD, 1.30 kg, up to 13 hours.
 
