@@ -5,8 +5,8 @@
   "_pricing": "Orders to localCountry pay php (VAT included, free delivery). Every other country pays usd, the fixed international price, plus the flat shipping rate. phpPerUsd only converts for display and for the USDC amount on local orders.",
   "maxQty": 5,
   "products": {
-    "sipag-i": { "name": "SIPAG I", "kind": "Productivity laptop", "php": 49900, "usd": 699, "mode": "preorder", "priceConfirmed": true, "shopifyVariantId": "", "_note": "16GB RAM, 512GB SSD. Set priceConfirmed to false to keep a price out of structured data (scripts/seo.js)." },
-    "lakan-ii": { "name": "LAKAN II", "kind": "Gaming laptop", "php": 99900, "usd": 1499, "mode": "preorder", "priceConfirmed": true, "shopifyVariantId": "", "_note": "Includes the Naga Karga backpack." },
+    "sipag-i": { "name": "SIPAG I", "kind": "Productivity laptop", "php": 49900, "usd": 699, "mode": "preorder", "priceConfirmed": true, "shopifyVariantId": "", "_note": "16GB DDR5-4800 (2 x 8GB), 512GB SSD. Set priceConfirmed to false to keep a price out of structured data (scripts/seo.js)." },
+    "lakan-ii": { "name": "LAKAN II", "kind": "Gaming laptop", "php": 99500, "usd": 1499, "mode": "preorder", "priceConfirmed": true, "shopifyVariantId": "", "_note": "Includes the Naga Karga backpack." },
     "diwa": { "name": "DIWA", "kind": "AI mini PC", "mode": "reserve", "_note": "No price yet: reservations only, no payment." }
   },
   "shipping": {
